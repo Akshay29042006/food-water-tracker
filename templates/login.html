@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Food & Water Tracker</title>
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ====================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =====================================================
+           BODY
+        ====================================================== */
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #dff6ef 0%,
+                    #f4fbf9 45%,
+                    #e8f5ff 100%
+                );
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+            color: #1f2937;
+        }
+
+
+        /* =====================================================
+           MAIN LOGIN WRAPPER
+        ====================================================== */
+
+        .login-wrapper {
+
+            width: 100%;
+
+            max-width: 950px;
+
+            min-height: 560px;
+
+            background: white;
+
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            box-shadow:
+                0 20px 60px rgba(
+                    20,
+                    125,
+                    104,
+                    0.15
+                );
+
+        }
+
+
+        /* =====================================================
+           LEFT BRAND SECTION
+        ====================================================== */
+
+        .brand-section {
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #147d68,
+                    #0f6656
+                );
+
+            color: white;
+
+            padding: 55px 45px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .brand-section::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 280px;
+
+            height: 280px;
+
+            border-radius: 50%;
+
+            background: rgba(
+                255,
+                255,
+                255,
+                0.08
+            );
+
+            top: -100px;
+
+            right: -90px;
+        }
+
+
+        .brand-section::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 220px;
+
+            height: 220px;
+
+            border-radius: 50%;
+
+            background: rgba(
+                255,
+                255,
+                255,
+                0.06
+            );
+
+            bottom: -90px;
+
+            left: -70px;
+        }
+
+
+        .brand-content {
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .brand-logo {
+
+            width: 78px;
+
+            height: 78px;
+
+            background: rgba(
+                255,
+                255,
+                255,
+                0.15
+            );
+
+            border-radius: 22px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 42px;
+
+            margin-bottom: 28px;
+
+            border: 1px solid rgba(
+                255,
+                255,
+                255,
+                0.2
+            );
+        }
+
+
+        .brand-section h1 {
+
+            font-size: 36px;
+
+            line-height: 1.15;
+
+            margin-bottom: 16px;
+        }
+
+
+        .brand-section h1 span {
+
+            display: block;
+
+            color: #b9eee1;
+        }
+
+
+        .brand-description {
+
+            font-size: 16px;
+
+            line-height: 1.7;
+
+            color: rgba(
+                255,
+                255,
+                255,
+                0.85
+            );
+
+            max-width: 360px;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* Feature list */
+
+        .features {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 14px;
+        }
+
+
+        .feature {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            font-size: 14px;
+
+            color: rgba(
+                255,
+                255,
+                255,
+                0.9
+            );
+        }
+
+
+        .feature-icon {
+
+            width: 32px;
+
+            height: 32px;
+
+            background: rgba(
+                255,
+                255,
+                255,
+                0.12
+            );
+
+            border-radius: 8px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        /* =====================================================
+           RIGHT LOGIN SECTION
+        ====================================================== */
+
+        .login-section {
+
+            padding: 55px 50px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .login-box {
+
+            width: 100%;
+
+            max-width: 360px;
+        }
+
+
+        .login-heading {
+
+            margin-bottom: 30px;
+        }
+
+
+        .login-heading h2 {
+
+            font-size: 30px;
+
+            color: #1f2937;
+
+            margin-bottom: 8px;
+        }
+
+
+        .login-heading p {
+
+            color: #6b7280;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           FORM
+        ====================================================== */
+
+        .form-group {
+
+            margin-bottom: 20px;
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            color: #374151;
+
+            margin-bottom: 8px;
+        }
+
+
+        .input-wrapper {
+
+            position: relative;
+        }
+
+
+        .input-icon {
+
+            position: absolute;
+
+            left: 14px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            font-size: 17px;
+
+            color: #8a949e;
+        }
+
+
+        .form-group input {
+
+            width: 100%;
+
+            height: 50px;
+
+            border: 1px solid #d9e0df;
+
+            border-radius: 10px;
+
+            padding: 0 45px 0 42px;
+
+            font-size: 14px;
+
+            outline: none;
+
+            background: #fbfcfc;
+
+            transition: 0.2s;
+        }
+
+
+        .form-group input:focus {
+
+            border-color: #147d68;
+
+            background: white;
+
+            box-shadow:
+                0 0 0 3px rgba(
+                    20,
+                    125,
+                    104,
+                    0.10
+                );
+        }
+
+
+        .password-toggle {
+
+            position: absolute;
+
+            right: 13px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+            color: #7b858d;
+        }
+
+
+        .password-toggle:hover {
+
+            color: #147d68;
+        }
+
+
+        /* =====================================================
+           LOGIN BUTTON
+        ====================================================== */
+
+        .login-button {
+
+            width: 100%;
+
+            height: 50px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #147d68,
+                    #0f6d5b
+                );
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            margin-top: 5px;
+
+            transition: 0.2s;
+
+            box-shadow:
+                0 6px 15px rgba(
+                    20,
+                    125,
+                    104,
+                    0.20
+                );
+        }
+
+
+        .login-button:hover {
+
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 8px 18px rgba(
+                    20,
+                    125,
+                    104,
+                    0.28
+                );
+        }
+
+
+        .login-button:active {
+
+            transform: translateY(0);
+        }
+
+
+        /* =====================================================
+           REGISTER LINK
+        ====================================================== */
+
+        .register-text {
+
+            text-align: center;
+
+            margin-top: 25px;
+
+            font-size: 14px;
+
+            color: #6b7280;
+        }
+
+
+        .register-text a {
+
+            color: #147d68;
+
+            font-weight: 700;
+
+            text-decoration: none;
+
+            margin-left: 4px;
+        }
+
+
+        .register-text a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ====================================================== */
+
+        @media (max-width: 750px) {
+
+            .login-wrapper {
+
+                grid-template-columns: 1fr;
+
+                max-width: 450px;
+
+                min-height: auto;
+            }
+
+
+            .brand-section {
+
+                padding: 35px 30px;
+
+                text-align: center;
+
+                align-items: center;
+            }
+
+
+            .brand-logo {
+
+                width: 65px;
+
+                height: 65px;
+
+                font-size: 34px;
+
+                margin-bottom: 18px;
+            }
+
+
+            .brand-section h1 {
+
+                font-size: 28px;
+            }
+
+
+            .brand-description {
+
+                font-size: 14px;
+
+                margin-bottom: 20px;
+            }
+
+
+            .features {
+
+                display: none;
+            }
+
+
+            .login-section {
+
+                padding: 35px 30px;
+            }
+
+        }
+
+
+        @media (max-width: 400px) {
+
+            body {
+
+                padding: 10px;
+            }
+
+
+            .brand-section {
+
+                padding: 28px 20px;
+            }
+
+
+            .login-section {
+
+                padding: 30px 20px;
+            }
+
+
+            .login-heading h2 {
+
+                font-size: 26px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="login-wrapper">
+
+
+    <!-- =====================================================
+         BRAND
+    ====================================================== -->
+
+    <section class="brand-section">
+
+        <div class="brand-content">
+
+
+            <div class="brand-logo">
+                💧
+            </div>
+
+
+            <h1>
+
+                Food & Water
+
+                <span>
+                    Tracker
+                </span>
+
+            </h1>
+
+
+            <p class="brand-description">
+
+                Track your daily food intake,
+                nutrition and water consumption
+                in one simple place.
+
+            </p>
+
+
+            <div class="features">
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        🍽️
+                    </div>
+
+                    <span>
+                        Track your daily meals
+                    </span>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        💧
+                    </div>
+
+                    <span>
+                        Monitor your water intake
+                    </span>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        📊
+                    </div>
+
+                    <span>
+                        View your nutrition reports
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         LOGIN
+    ====================================================== -->
+
+    <section class="login-section">
+
+
+        <div class="login-box">
+
+
+            <div class="login-heading">
+
+                <h2>
+                    Welcome Back 👋
+                </h2>
+
+                <p>
+                    Login to continue tracking your day.
+                </p>
+
+            </div>
+
+
+            <form
+                action="/login"
+                method="POST">
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            ✉️
+                        </span>
+
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            🔒
+                        </span>
+
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="passwordToggle"
+                            onclick="togglePassword()">
+
+                            👁️
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-button">
+
+                    Login to Dashboard →
+
+                </button>
+
+
+            </form>
+
+
+            <!-- REGISTER -->
+
+            <div class="register-text">
+
+                Don't have an account?
+
+                <a href="/register">
+                    Create Account
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+</div>
+
+
+<!-- =====================================================
+     PASSWORD TOGGLE
+====================================================== -->
+
+<script>
+
+function togglePassword() {
+
+    const password =
+        document.getElementById(
+            "password"
+        );
+
+    const button =
+        document.getElementById(
+            "passwordToggle"
+        );
+
+
+    if (
+        password.type === "password"
+    ) {
+
+        password.type = "text";
+
+        button.textContent = "🙈";
+
+    } else {
+
+        password.type = "password";
+
+        button.textContent = "👁️";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

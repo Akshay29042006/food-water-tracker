@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Settings - Food & Water Tracker</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7f6;
+            color: #1f2937;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 265px;
+            min-height: 100vh;
+            background: #147d68;
+            color: white;
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .brand-icon {
+            font-size: 32px;
+        }
+
+        .brand h2 {
+            font-size: 20px;
+        }
+
+        .brand p {
+            font-size: 13px;
+            opacity: 0.85;
+            margin-top: 2px;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 13px 14px;
+            border-radius: 9px;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: rgba(255,255,255,0.18);
+        }
+
+        .logout {
+            margin-top: auto;
+        }
+
+        .logout a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 13px 14px;
+            border-radius: 9px;
+        }
+
+        .logout a:hover {
+            background: rgba(255,255,255,0.18);
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 265px;
+            width: calc(100% - 265px);
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 7px;
+        }
+
+        .header p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .header-date {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            color: #147d68;
+            font-weight: 600;
+        }
+
+        /* SUCCESS */
+
+        .success {
+            max-width: 850px;
+            background: #e7f7ef;
+            color: #147d68;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* CARD */
+
+        .card {
+            max-width: 850px;
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .section-description {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        /* FORM */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .field input {
+            width: 100%;
+            height: 48px;
+            border: 1px solid #d7dddd;
+            border-radius: 9px;
+            padding: 0 14px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        .field input:focus {
+            border-color: #147d68;
+            box-shadow: 0 0 0 3px rgba(20,125,104,0.1);
+        }
+
+        .field input:disabled {
+            background: #f3f5f5;
+            color: #777;
+            cursor: not-allowed;
+        }
+
+        /* GOALS */
+
+        .goal-box {
+            background: #f7faf9;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .goal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .goal {
+            background: white;
+            border-radius: 10px;
+            padding: 16px;
+            border: 1px solid #e5eaea;
+        }
+
+        .goal label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #374151;
+        }
+
+        .goal input {
+            width: 100%;
+            height: 45px;
+            border: 1px solid #d7dddd;
+            border-radius: 8px;
+            padding: 0 10px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .goal input:focus {
+            border-color: #147d68;
+        }
+
+        /* BUTTON */
+
+        .actions {
+            margin-top: 24px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .save-btn {
+            border: none;
+            background: #147d68;
+            color: white;
+            padding: 13px 24px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background: #106b59;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 13px 20px;
+            border-radius: 9px;
+            border: 1px solid #d7dddd;
+            color: #374151;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            background: white;
+        }
+
+        .back-btn:hover {
+            background: #f5f7f7;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 850px) {
+
+            .sidebar {
+                width: 220px;
+            }
+
+            .main {
+                margin-left: 220px;
+                width: calc(100% - 220px);
+                padding: 25px;
+            }
+
+            .goal-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .page {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+            .header {
+                display: block;
+            }
+
+            .header-date {
+                display: inline-block;
+                margin-top: 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="page">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🍎
+            </div>
+
+            <div>
+
+                <h2>
+                    Food & Water
+                </h2>
+
+                <p>
+                    Tracker
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <nav class="nav">
+
+            <a href="/dashboard">
+                🏠 Dashboard
+            </a>
+
+            <a href="/dashboard#water-section">
+                💧 Water
+            </a>
+
+            <a href="/dashboard#food-section">
+                🍽️ Food
+            </a>
+
+            <a href="/dashboard#history-section">
+                📋 History
+            </a>
+
+            <a href="/reports">
+                📊 Reports
+            </a>
+
+            <a href="/settings"
+               class="active">
+                ⚙️ Settings
+            </a>
+
+        </nav>
+
+
+        <div class="logout">
+
+            <a href="/logout">
+                🚪 Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div>
+
+                <h1>
+                    Settings
+                </h1>
+
+                <p>
+                    Manage your profile and daily tracking goals.
+                </p>
+
+            </div>
+
+
+            <div class="header-date">
+
+                ⚙️ Settings
+
+            </div>
+
+        </header>
+
+
+        <!-- SUCCESS -->
+
+        {% if saved %}
+
+        <div class="success">
+
+            ✅ Settings saved successfully!
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- CARD -->
+
+        <div class="card">
+
+
+            <!-- PROFILE -->
+
+            <section class="section">
+
+                <h2 class="section-title">
+                    👤 Profile
+                </h2>
+
+                <p class="section-description">
+                    Your account information.
+                </p>
+
+
+                <div class="form-grid">
+
+                    <div class="field full">
+
+                        <label>
+                            Name
+                        </label>
+
+                        <input
+                            form="settingsForm"
+                            type="text"
+                            name="name"
+                            value="{{ user.name }}"
+                            required>
+
+                    </div>
+
+
+                    <div class="field full">
+
+                        <label>
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            value="{{ user.email }}"
+                            disabled>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- GOALS -->
+
+            <section class="section">
+
+                <h2 class="section-title">
+                    🎯 Daily Goals
+                </h2>
+
+                <p class="section-description">
+                    Customize the goals shown on your dashboard.
+                </p>
+
+
+                <div class="goal-box">
+
+
+                    <form
+                        id="settingsForm"
+                        action="/settings"
+                        method="POST">
+
+
+                        <div class="goal-grid">
+
+
+                            <div class="goal">
+
+                                <label>
+                                    🔥 Calories Goal
+                                </label>
+
+                                <input
+                                    type="number"
+                                    name="calorie_goal"
+                                    value="{{ settings.calorie_goal }}"
+                                    min="1"
+                                    step="1"
+                                    required>
+
+                            </div>
+
+
+                            <div class="goal">
+
+                                <label>
+                                    💧 Water Goal (ml)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    name="water_goal"
+                                    value="{{ settings.water_goal }}"
+                                    min="1"
+                                    step="50"
+                                    required>
+
+                            </div>
+
+
+                            <div class="goal">
+
+                                <label>
+                                    💪 Protein Goal (g)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    name="protein_goal"
+                                    value="{{ settings.protein_goal }}"
+                                    min="1"
+                                    step="1"
+                                    required>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="actions">
+
+                            <button
+                                type="submit"
+                                class="save-btn">
+
+                                💾 Save Settings
+
+                            </button>
+
+
+                            <a
+                                href="/dashboard"
+                                class="back-btn">
+
+                                ← Dashboard
+
+                            </a>
+
+                        </div>
+
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

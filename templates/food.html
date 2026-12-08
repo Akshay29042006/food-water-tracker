@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Food - Food & Water Tracker</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7f6;
+            color: #1f2937;
+        }
+
+        .sidebar {
+            position: fixed;
+
+            left: 0;
+            top: 0;
+            bottom: 0;
+
+            width: 265px;
+
+            background: #147d68;
+
+            color: white;
+
+            padding: 25px 20px;
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        .brand {
+            display: flex;
+
+            gap: 12px;
+
+            align-items: center;
+
+            margin-bottom: 35px;
+        }
+
+        .brand-icon {
+            font-size: 32px;
+        }
+
+        .brand h2 {
+            font-size: 20px;
+        }
+
+        .brand p {
+            font-size: 13px;
+
+            opacity: .8;
+        }
+
+        .nav {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 8px;
+        }
+
+        .nav a {
+            color: white;
+
+            text-decoration: none;
+
+            padding: 13px 14px;
+
+            border-radius: 9px;
+
+            font-size: 15px;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: rgba(255,255,255,.18);
+        }
+
+        .logout {
+            margin-top: auto;
+        }
+
+        .logout a {
+            color: white;
+
+            text-decoration: none;
+
+            display: block;
+
+            padding: 13px 14px;
+
+            border-radius: 9px;
+        }
+
+        .logout a:hover {
+            background: rgba(255,255,255,.18);
+        }
+
+        .main {
+            margin-left: 265px;
+
+            padding: 40px;
+
+            min-height: 100vh;
+        }
+
+        .header {
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #6b7280;
+        }
+
+        /* STATS */
+
+        .stats {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: white;
+
+            padding: 22px;
+
+            border-radius: 14px;
+
+            box-shadow:
+                0 3px 12px rgba(0,0,0,.05);
+        }
+
+        .stat span {
+            display: block;
+
+            color: #6b7280;
+
+            font-size: 13px;
+
+            margin-bottom: 8px;
+        }
+
+        .stat strong {
+            font-size: 26px;
+        }
+
+        .stat small {
+            color: #777;
+        }
+
+        /* CARD */
+
+        .card {
+            background: white;
+
+            padding: 28px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 3px 12px rgba(0,0,0,.05);
+
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            margin-bottom: 6px;
+        }
+
+        .card-description {
+            color: #777;
+
+            font-size: 14px;
+
+            margin-bottom: 22px;
+        }
+
+        /* FORM */
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                1.5fr 1fr 1fr auto;
+
+            gap: 15px;
+
+            align-items: end;
+        }
+
+        label {
+            display: block;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            margin-bottom: 7px;
+        }
+
+        select,
+        input {
+            width: 100%;
+
+            height: 46px;
+
+            border:
+                1px solid #d7dddd;
+
+            border-radius: 8px;
+
+            padding: 0 12px;
+
+            background: white;
+
+            outline: none;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: #147d68;
+        }
+
+        button {
+            height: 46px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            padding: 0 20px;
+
+            background: #147d68;
+
+            color: white;
+
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #106b59;
+        }
+
+        /* PREVIEW */
+
+        .preview {
+            margin-top: 22px;
+
+            padding: 18px;
+
+            background: #f7faf9;
+
+            border-radius: 10px;
+        }
+
+        .preview-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 15px;
+
+            margin-top: 15px;
+        }
+
+        .preview-item {
+            background: white;
+
+            padding: 15px;
+
+            border-radius: 9px;
+        }
+
+        .preview-item span {
+            display: block;
+
+            color: #777;
+
+            font-size: 12px;
+
+            margin-bottom: 5px;
+        }
+
+        .preview-item strong {
+            font-size: 18px;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+
+            padding: 15px 10px;
+
+            border-bottom:
+                1px solid #edf0ef;
+        }
+
+        th {
+            color: #777;
+
+            font-size: 12px;
+
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        .delete {
+            background: #fff0f0;
+
+            color: #c0392b;
+
+            width: 40px;
+
+            padding: 0;
+        }
+
+        .delete:hover {
+            background: #ffe1e1;
+        }
+
+        .empty {
+            text-align: center;
+
+            padding: 45px;
+
+            color: #777;
+        }
+
+        .empty-icon {
+            font-size: 40px;
+
+            margin-bottom: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1050px) {
+
+            .stats {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .form-grid {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+            .preview-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 750px) {
+
+            .sidebar {
+                position: relative;
+
+                width: 100%;
+
+                min-height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+
+                padding: 25px 18px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🍎
+        </div>
+
+        <div>
+
+            <h2>
+                Food & Water
+            </h2>
+
+            <p>
+                Tracker
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <nav class="nav">
+
+        <a href="/dashboard">
+            🏠 Dashboard
+        </a>
+
+        <a href="/water">
+            💧 Water
+        </a>
+
+        <a href="/food"
+           class="active">
+            🍽️ Food
+        </a>
+
+        <a href="/dashboard#history-section">
+            📋 History
+        </a>
+
+        <a href="/reports">
+            📊 Reports
+        </a>
+
+        <a href="/settings">
+            ⚙️ Settings
+        </a>
+
+    </nav>
+
+
+    <div class="logout">
+
+        <a href="/logout">
+            🚪 Logout
+        </a>
+
+    </div>
+
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+
+    <header class="header">
+
+        <h1>
+            🍽️ Food Tracker
+        </h1>
+
+        <p>
+            Track your meals and nutrition for today.
+        </p>
+
+    </header>
+
+
+    <!-- STATS -->
+
+    <section class="stats">
+
+
+        <div class="stat">
+
+            <span>
+                🔥 Calories
+            </span>
+
+            <strong>
+                {{ calories }}
+            </strong>
+
+            <small>
+                kcal
+            </small>
+
+        </div>
+
+
+        <div class="stat">
+
+            <span>
+                💪 Protein
+            </span>
+
+            <strong>
+                {{ protein }}
+            </strong>
+
+            <small>
+                g
+            </small>
+
+        </div>
+
+
+        <div class="stat">
+
+            <span>
+                🌾 Carbs
+            </span>
+
+            <strong>
+                {{ carbs }}
+            </strong>
+
+            <small>
+                g
+            </small>
+
+        </div>
+
+
+        <div class="stat">
+
+            <span>
+                🍽️ Meals
+            </span>
+
+            <strong>
+                {{ meals }}
+            </strong>
+
+            <small>
+                today
+            </small>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- ADD FOOD -->
+
+    <section class="card">
+
+
+        <h2>
+            Add Food
+        </h2>
+
+        <p class="card-description">
+            Select food, meal type and quantity.
+        </p>
+
+
+        <form
+            action="/add-food"
+            method="POST">
+
+
+            <input
+                type="hidden"
+                name="next"
+                value="/food">
+
+
+            <div class="form-grid">
+
+
+                <div>
+
+                    <label>
+                        Food
+                    </label>
+
+                    <select
+                        id="foodSelect"
+                        name="food_key"
+                        required>
+
+                        <option value="">
+                            Select Food
+                        </option>
+
+
+                        {% for key, food in food_database.items() %}
+
+
+                        <option
+                            value="{{ key }}"
+                            data-calories="{{ food.calories }}"
+                            data-protein="{{ food.protein }}"
+                            data-carbs="{{ food.carbs }}"
+                            data-fat="{{ food.fat }}">
+
+                            {{ food.name }}
+
+                        </option>
+
+
+                        {% endfor %}
+
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        Meal
+                    </label>
+
+                    <select
+                        name="meal_type"
+                        required>
+
+                        <option value="">
+                            Select
+                        </option>
+
+                        <option value="Breakfast">
+                            Breakfast
+                        </option>
+
+                        <option value="Lunch">
+                            Lunch
+                        </option>
+
+                        <option value="Dinner">
+                            Dinner
+                        </option>
+
+                        <option value="Snack">
+                            Snack
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        Quantity
+                    </label>
+
+                    <input
+                        type="number"
+                        id="quantity"
+                        name="quantity"
+                        value="1"
+                        min="0.1"
+                        step="0.1"
+                        required>
+
+                </div>
+
+
+                <button type="submit">
+                    + Add Food
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+        <!-- PREVIEW -->
+
+        <div class="preview">
+
+            <strong>
+                Nutrition Preview
+            </strong>
+
+
+            <div class="preview-grid">
+
+
+                <div class="preview-item">
+
+                    <span>
+                        Calories
+                    </span>
+
+                    <strong id="caloriesPreview">
+                        0 kcal
+                    </strong>
+
+                </div>
+
+
+                <div class="preview-item">
+
+                    <span>
+                        Protein
+                    </span>
+
+                    <strong id="proteinPreview">
+                        0 g
+                    </strong>
+
+                </div>
+
+
+                <div class="preview-item">
+
+                    <span>
+                        Carbs
+                    </span>
+
+                    <strong id="carbsPreview">
+                        0 g
+                    </strong>
+
+                </div>
+
+
+                <div class="preview-item">
+
+                    <span>
+                        Fat
+                    </span>
+
+                    <strong id="fatPreview">
+                        0 g
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- FOOD HISTORY -->
+
+    <section class="card">
+
+
+        <h2>
+            📋 Today's Food
+        </h2>
+
+        <p class="card-description">
+            All food entries added today.
+        </p>
+
+
+        {% if foods %}
+
+
+        <div class="table-wrapper">
+
+
+            <table>
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Food
+                        </th>
+
+                        <th>
+                            Meal
+                        </th>
+
+                        <th>
+                            Quantity
+                        </th>
+
+                        <th>
+                            Calories
+                        </th>
+
+                        <th>
+                            Protein
+                        </th>
+
+                        <th>
+                            Time
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for food in foods %}
+
+
+                    <tr>
+
+                        <td>
+                            <strong>
+                                {{ food.food_name }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ food.meal_type }}
+                        </td>
+
+                        <td>
+                            {{ food.quantity }}
+                        </td>
+
+                        <td>
+                            {{ food.calories }} kcal
+                        </td>
+
+                        <td>
+                            {{ food.protein }} g
+                        </td>
+
+                        <td>
+                            {{ food.created_at | ist_datetime }}
+                        </td>
+
+                        <td>
+
+
+                            <form
+                                action="/delete-food/{{ food.id }}"
+                                method="POST">
+
+
+                                <input
+                                    type="hidden"
+                                    name="next"
+                                    value="/food">
+
+
+                                <button
+                                    type="submit"
+                                    class="delete"
+                                    onclick="return confirm('Delete this food entry?');">
+
+                                    🗑️
+
+                                </button>
+
+
+                            </form>
+
+
+                        </td>
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                🍽️
+            </div>
+
+            <h3>
+                No food entries yet
+            </h3>
+
+            <p>
+                Add your first meal above.
+            </p>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+</main>
+
+
+<script>
+
+    const foodSelect =
+        document.getElementById(
+            "foodSelect"
+        );
+
+
+    const quantity =
+        document.getElementById(
+            "quantity"
+        );
+
+
+    function updateFoodPreview() {
+
+
+        const option =
+            foodSelect.options[
+                foodSelect.selectedIndex
+            ];
+
+
+        const qty =
+            parseFloat(
+                quantity.value
+            ) || 0;
+
+
+        if (!option || !option.value) {
+
+
+            document.getElementById(
+                "caloriesPreview"
+            ).textContent =
+                "0 kcal";
+
+
+            document.getElementById(
+                "proteinPreview"
+            ).textContent =
+                "0 g";
+
+
+            document.getElementById(
+                "carbsPreview"
+            ).textContent =
+                "0 g";
+
+
+            document.getElementById(
+                "fatPreview"
+            ).textContent =
+                "0 g";
+
+
+            return;
+
+        }
+
+
+        const calories =
+            parseFloat(
+                option.dataset.calories
+            ) * qty;
+
+
+        const protein =
+            parseFloat(
+                option.dataset.protein
+            ) * qty;
+
+
+        const carbs =
+            parseFloat(
+                option.dataset.carbs
+            ) * qty;
+
+
+        const fat =
+            parseFloat(
+                option.dataset.fat
+            ) * qty;
+
+
+        document.getElementById(
+            "caloriesPreview"
+        ).textContent =
+            calories.toFixed(1)
+            + " kcal";
+
+
+        document.getElementById(
+            "proteinPreview"
+        ).textContent =
+            protein.toFixed(1)
+            + " g";
+
+
+        document.getElementById(
+            "carbsPreview"
+        ).textContent =
+            carbs.toFixed(1)
+            + " g";
+
+
+        document.getElementById(
+            "fatPreview"
+        ).textContent =
+            fat.toFixed(1)
+            + " g";
+
+    }
+
+
+    foodSelect.addEventListener(
+        "change",
+        updateFoodPreview
+    );
+
+
+    quantity.addEventListener(
+        "input",
+        updateFoodPreview
+    );
+
+
+</script>
+
+
+</body>
+
+</html>

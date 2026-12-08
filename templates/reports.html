@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Reports - Food & Water Tracker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body>
+
+<div class="dashboard-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+
+            <div class="logo-icon">
+                🍎
+            </div>
+
+            <div>
+
+                <h2>Food & Water</h2>
+
+                <p>Tracker</p>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="/dashboard">
+                🏠 Dashboard
+            </a>
+
+            <a href="/dashboard#water-section">
+                💧 Water
+            </a>
+
+            <a href="/dashboard#food-section">
+                🍽️ Food
+            </a>
+
+            <a href="/dashboard#history-section">
+                📋 History
+            </a>
+
+            <a href="/reports"
+               class="active">
+                📊 Reports
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="#">
+                ⚙️ Settings
+            </a>
+
+            <a href="/logout">
+                🚪 Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <h1>Analytics</h1>
+
+                <p>
+                    Here's your last 7 days summary.
+                </p>
+
+            </div>
+
+
+            <div class="today-date">
+
+                📊 Reports
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             SUMMARY CARDS
+        ================================================== -->
+
+        <section class="stats-grid">
+
+
+            <!-- Calories -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon calories-icon">
+                    🔥
+                </div>
+
+                <div class="stat-info">
+
+                    <h3>Total Calories</h3>
+
+                    <div class="stat-value">
+
+                        {{ total_calories }}
+
+                    </div>
+
+                    <p>
+                        Last 7 days
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Water -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon water-icon">
+                    💧
+                </div>
+
+                <div class="stat-info">
+
+                    <h3>Total Water</h3>
+
+                    <div class="stat-value">
+
+                        {{ total_water }} ml
+
+                    </div>
+
+                    <p>
+                        Last 7 days
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Protein -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon protein-icon">
+                    💪
+                </div>
+
+                <div class="stat-info">
+
+                    <h3>Total Protein</h3>
+
+                    <div class="stat-value">
+
+                        {{ total_protein }} g
+
+                    </div>
+
+                    <p>
+                        Last 7 days
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Food -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon meal-icon">
+                    🍽️
+                </div>
+
+                <div class="stat-info">
+
+                    <h3>Food Entries</h3>
+
+                    <div class="stat-value">
+
+                        {{ total_meals }}
+
+                    </div>
+
+                    <p>
+                        Last 7 days
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             CHARTS
+        ================================================== -->
+
+        <section class="reports-grid">
+
+
+            <!-- CALORIES -->
+
+            <div class="report-card">
+
+                <h2>
+                    🔥 Daily Calories
+                </h2>
+
+                <div class="chart-container">
+
+                    <canvas id="caloriesChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+            <!-- WATER -->
+
+            <div class="report-card">
+
+                <h2>
+                    💧 Daily Water Intake
+                </h2>
+
+                <div class="chart-container">
+
+                    <canvas id="waterChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROTEIN -->
+
+            <div class="report-card">
+
+                <h2>
+                    💪 Daily Protein
+                </h2>
+
+                <div class="chart-container">
+
+                    <canvas id="proteinChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOD ENTRIES -->
+
+            <div class="report-card">
+
+                <h2>
+                    🍽️ Daily Food Entries
+                </h2>
+
+                <div class="chart-container">
+
+                    <canvas id="mealsChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             DAILY SUMMARY TABLE
+        ================================================== -->
+
+        <section class="dashboard-card report-table-card">
+
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        📋 Daily Summary
+                    </h2>
+
+                    <p>
+                        Food and water activity for the last 7 days.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Calories
+                            </th>
+
+                            <th>
+                                Water
+                            </th>
+
+                            <th>
+                                Protein
+                            </th>
+
+                            <th>
+                                Food Entries
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for row in daily_data %}
+
+                        <tr>
+
+                            <td>
+
+                                {{ row["date"] }}
+
+                            </td>
+
+
+                            <td>
+
+                                {{ row["calories"] | round(1) }}
+                                kcal
+
+                            </td>
+
+
+                            <td>
+
+                                {{ row["water"] | round(1) }}
+                                ml
+
+                            </td>
+
+
+                            <td>
+
+                                {{ row["protein"] | round(1) }}
+                                g
+
+                            </td>
+
+
+                            <td>
+
+                                {{ row["meals"] }}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     CHART DATA
+====================================================== -->
+
+<script type="application/json"
+        id="report-data">
+
+{
+    "labels": {{ labels | tojson }},
+
+    "calories": {{ calories | tojson }},
+
+    "water": {{ water | tojson }},
+
+    "protein": {{ protein | tojson }},
+
+    "meals": {{ meals | tojson }}
+}
+
+</script>
+
+
+<!-- =====================================================
+     CHART JAVASCRIPT
+====================================================== -->
+
+<script>
+
+    const reportElement =
+        document.getElementById("report-data");
+
+
+    const reportData =
+        JSON.parse(
+            reportElement.textContent
+        );
+
+
+    /* =====================================================
+       CALORIES CHART
+    ====================================================== */
+
+    const caloriesCanvas =
+        document.getElementById(
+            "caloriesChart"
+        );
+
+
+    new Chart(
+        caloriesCanvas,
+        {
+
+            type: "bar",
+
+            data: {
+
+                labels: reportData.labels,
+
+                datasets: [
+
+                    {
+
+                        label: "Calories",
+
+                        data:
+                            reportData.calories,
+
+                        borderWidth: 1
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       WATER CHART
+    ====================================================== */
+
+    const waterCanvas =
+        document.getElementById(
+            "waterChart"
+        );
+
+
+    new Chart(
+        waterCanvas,
+        {
+
+            type: "line",
+
+            data: {
+
+                labels:
+                    reportData.labels,
+
+                datasets: [
+
+                    {
+
+                        label: "Water (ml)",
+
+                        data:
+                            reportData.water,
+
+                        borderWidth: 3,
+
+                        tension: 0.3,
+
+                        fill: false
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       PROTEIN CHART
+    ====================================================== */
+
+    const proteinCanvas =
+        document.getElementById(
+            "proteinChart"
+        );
+
+
+    new Chart(
+        proteinCanvas,
+        {
+
+            type: "bar",
+
+            data: {
+
+                labels:
+                    reportData.labels,
+
+                datasets: [
+
+                    {
+
+                        label: "Protein (g)",
+
+                        data:
+                            reportData.protein,
+
+                        borderWidth: 1
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       FOOD ENTRIES CHART
+    ====================================================== */
+
+    const mealsCanvas =
+        document.getElementById(
+            "mealsChart"
+        );
+
+
+    new Chart(
+        mealsCanvas,
+        {
+
+            type: "line",
+
+            data: {
+
+                labels:
+                    reportData.labels,
+
+                datasets: [
+
+                    {
+
+                        label: "Food Entries",
+
+                        data:
+                            reportData.meals,
+
+                        borderWidth: 3,
+
+                        tension: 0.3,
+
+                        fill: false
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        ticks: {
+
+                            precision: 0
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>
